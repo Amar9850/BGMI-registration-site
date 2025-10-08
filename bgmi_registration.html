@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGMI Team Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #161b22;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ff88;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+    input, select {
+      background: #21262d;
+      color: #fff;
+    }
+    button {
+      background: #00ff88;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00cc6a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>BGMI Team Registration</h2>
+    <form id="teamForm">
+      <label>Team Name:</label>
+      <input type="text" id="teamName" placeholder="Enter your team name" required>
+      
+      <label>Number of Members:</label>
+      <select id="memberCount" required>
+        <option value="">Select</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <label>Team Contact Number:</label>
+      <input type="text" id="teamPhone" placeholder="Enter team contact number" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('teamForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const teamName = document.getElementById('teamName').value.trim();
+      const memberCount = document.getElementById('memberCount').value;
+      const teamPhone = document.getElementById('teamPhone').value.trim();
+
+      const organizerNumber = "919284472127"; 
+
+      // WhatsApp message with proper line breaks
+      const message = *New BGMI Team Registration*\n\n*Team Name:* ${teamName}\n*Members:* ${memberCount}\n*Team Contact:* ${teamPhone};
+
+      // Directly redirect to WhatsApp
+      const whatsappURL = https://api.whatsapp.com/send?phone=${organizerNumber}&text=${encodeURIComponent(message)};
+
+      window.location.href = whatsappURL;
+    });
+  </script>
+</body>
+</html>
